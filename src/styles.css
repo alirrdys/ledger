@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Design tokens. Everything rounded is a squircle (global rule below), so
+   radii run one step larger than a plain border-radius would. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-bg: #f7f3ea;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f2ea;
+  --color-raised: #ece7db;
+  --color-line: #eeeae0;
+  --color-line-strong: #ded9cc;
+  --color-fg: #17181a;
+  --color-muted: #6d6e72;
+  --color-faint: #a1a1a4;
+  --color-accent: #2f4bff;
+  --color-accent-soft: #e9ecff;
+  --color-success: #0f9b70;
+  --color-success-soft: #e2f6ee;
+  --color-warning: #bd7a16;
+  --color-warning-soft: #fdf1df;
+  --color-danger: #df4a30;
+  --color-danger-soft: #fdece8;
+  --color-info: #2f4bff;
+  --color-info-soft: #e9ecff;
+  --color-ink: #1a1b1d;
+
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-dialog: 28px;
+  --radius-tile: 12px;
+
+  --shadow-card: 0 1px 2px rgb(26 24 16 / 0.04), 0 10px 26px -16px rgb(26 24 16 / 0.22);
+  --shadow-pop: 0 0 0 1px rgb(26 24 16 / 0.05), 0 18px 44px -18px rgb(26 24 16 / 0.32);
+  --shadow-dialog: 0 0 0 1px rgb(26 24 16 / 0.05), 0 34px 80px -26px rgb(26 24 16 / 0.42);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-bg);
+    color-scheme: light;
+    overscroll-behavior: none;
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss03';
+    font-size: 14px;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    overflow: hidden;
+  }
+  #root {
+    height: 100%;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  button,
+  a,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Notch/home-indicator padding for the installed app on phones. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Space for the floating tab bar on phones. */
+@utility pb-tabs {
+  padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+}
+
+/* iOS zooms the page when a field under 16px gets focus. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
